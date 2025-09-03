@@ -1,21 +1,30 @@
 package main
 
 import (
- "fmt"
- "in-memorycache/cache"
+	"fmt"
+	"in-memorycache/cache"
+	"log"
+	"time"
 )
 
 func main() {
- c := cache.New()
+	c := cache.New()
 
- c.Set("userId", 44)
+	c.SetWithTTL("userId", 44, time.Second * 5)
+	userId, err := c.Get("userId")
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(userId)
 
- userId := c.Get("userId")
- fmt.Println(userId)
+	time.Sleep(time.Second * 6)
 
- c.Delete("userId")
+	c.Delete("userId")
 
+	userId, err = c.Get("userId")
+	if err != nil {
+		log.Fatal(err)
+	}
 
- userId = c.Get("userId")
- fmt.Println(userId)
+	fmt.Println(userId)
 }
